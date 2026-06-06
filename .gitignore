@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Local runtime artifacts (if you ever run inside the repo)
+*.mp3
+*.lock
+queue/
+results/
+done/
+output/
+logs/
+
+# Never commit secrets
+*.env
+.secrets/

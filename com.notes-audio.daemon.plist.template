@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- launchd agent template. install.sh replaces __HOME__ with your home folder
+     and copies the result to ~/Library/LaunchAgents/com.notes-audio.daemon.plist -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.notes-audio.daemon</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/python3</string>
+        <string>__HOME__/notes-audio/notes_audio_daemon.py</string>
+    </array>
+
+    <!-- Fire whenever the queue folder changes (a new job file appears). -->
+    <key>WatchPaths</key>
+    <array>
+        <string>__HOME__/notes-audio/queue</string>
+    </array>
+
+    <!-- Also process anything already queued when the agent is (re)loaded. -->
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>__HOME__/notes-audio/logs/daemon.out</string>
+    <key>StandardErrorPath</key>
+    <string>__HOME__/notes-audio/logs/daemon.err</string>
+
+    <!-- Make sure Homebrew rclone is on PATH for the subprocess call. -->
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+    </dict>
+</dict>
+</plist>

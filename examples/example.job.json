@@ -1,0 +1,7 @@
+{
+  "id": "example-note",
+  "title": "Example Note",
+  "text": "Note: Example Note. If you can hear this in your Google Drive, your setup works end to end. This text was turned into speech by the xAI text-to-speech API and uploaded automatically. Replace this with your own notes, or let Claude do it for you.",
+  "voice": "eve",
+  "language": "en"
+}
